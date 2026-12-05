@@ -2,6 +2,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+import os
 import kagglehub
 
 path = kagglehub.dataset_download("rankirsh/evolution-of-top-games-on-twitch")
@@ -14,7 +15,7 @@ st.caption("Top Games on Twitch, 2016-2023")
 
 @st.cache_data
 def load_data():
-    df = pd.read_csv("Twitch_game_data.csv", encoding="latin-1")
+    df = pd.read_csv(os.path.join(path, "Twitch_game_data.csv"), encoding="latin-1")
     df.columns = df.columns.str.strip().str.capitalize()
     df["Date"] = pd.to_datetime(df["Year"].astype(str) + "-" + df["Month"].astype(str))
     return df
